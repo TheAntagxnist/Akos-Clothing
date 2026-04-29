@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ako's Clothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F8F5F0;
+    --off-white: #FAF9F7;
+    --charcoal: #1C1C1A;
+    --mid: #6B6B68;
+    --light: #C2BFB8;
+    --accent: #8C7355;
+    --border: rgba(28,28,26,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    background: var(--off-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(250,249,247,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); }
+
+  .nav-right {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .nav-right a {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-right a:hover { color: var(--charcoal); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+    color: var(--charcoal);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--mid);
+    max-width: 360px;
+    margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.95rem 2.4rem;
+    background: var(--charcoal);
+    color: var(--off-white);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+    align-self: flex-start;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    border: 1px solid var(--charcoal);
+    color: var(--charcoal);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  .btn-outline:hover {
+    background: var(--charcoal);
+    color: var(--off-white);
+  }
+
+  .hero-image {
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #EDE8E0 0%, #D9D2C7 100%);
+  }
+
+  .hero-image-placeholder {
+    text-align: center;
+    color: var(--light);
+  }
+
+  .hero-image-placeholder .shape {
+    width: 180px;
+    height: 280px;
+    border: 1px solid var(--light);
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+
+  .hero-image-placeholder .shape::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    border: 1px solid var(--light);
+    opacity: 0.5;
+  }
+
+  .hero-image-placeholder p {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 2.5rem;
+    left: -1rem;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    padding: 1rem 1.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .hero-badge strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--charcoal);
+    margin-bottom: 0.2rem;
+  }
+
+  /* ---- MARQUEE ---- */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 0.9rem 0;
+    background: var(--cream);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-track span {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mid);
+    flex-shrink: 0;
+  }
+
+  .marquee-track span.dot {
+    color: var(--accent);
+    letter-spacing: 0;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---- SECTION COMMON ---- */
+  section { padding: 6rem 5rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+
+  /* ---- FEATURED PRODUCTS ---- */
+  .products {
+    background: var(--off-white);
+  }
+
+  .products-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3.5rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    cursor: pointer;
+  }
+
+  .product-card:hover .product-img { transform: scale(1.03); }
+
+  .product-img-wrap {
+    overflow: hidden;
+    background: var(--cream);
+    aspect-ratio: 3/4;
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+
+  .product-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s ease;
+  }
+
+  .product-img svg {
+    opacity: 0.35;
+  }
+
+  .product-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--charcoal);
+    color: var(--off-white);
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.3rem;
+  }
+
+  .product-category {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 0.5rem;
+  }
+
+  .product-price {
+    font-size: 0.88rem;
+    color: var(--mid);
+  }
+
+  /* ---- ABOUT ---- */
+  .about {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-image {
+    background: linear-gradient(165deg, #E5DED4 0%, #CFC6B8 100%);
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .about-image::after {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(255,255,255,0.4);
+    pointer-events: none;
+  }
+
+  .about-text {}
+
+  .about-body {
+    font-size: 0.93rem;
+    line-height: 1.9;
+    color: var(--mid);
+    margin-bottom: 1.8rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--charcoal);
+    color: rgba(250,249,247,0.6);
+    padding: 4rem 5rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(250,249,247,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--off-white);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    max-width: 240px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li { margin-bottom: 0.7rem; }
+
+  .footer-col ul a {
+    color: rgba(250,249,247,0.55);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--off-white); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-text { padding: 5rem 1.5rem 3rem; }
+    .hero-image { height: 60vw; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Ako's</a>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">Lookbook</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#">Search</a>
+    <a href="#">Cart (0)</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding:0;">
+  <div class="hero-text">
+    <p class="hero-eyebrow">New Season — 2026</p>
+    <h1 class="hero-title">Wear what<br>feels <em>right.</em></h1>
+    <p class="hero-desc">Thoughtfully designed clothing for everyday moments. Clean lines, quality fabrics, and a commitment to timeless style.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="#products" class="btn-primary">Shop New Arrivals</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-inner">
+      <div class="hero-image-placeholder">
+        <div class="shape"></div>
+        <p>Featured Look</p>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <strong>250+</strong>
+      Styles Available
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Free shipping over $80</span><span class="dot">·</span>
+    <span>New arrivals every Friday</span><span class="dot">·</span>
+    <span>Sustainable fabrics</span><span class="dot">·</span>
+    <span>Made to last</span><span class="dot">·</span>
+    <span>Easy returns</span><span class="dot">·</span>
+    <span>Free shipping over $80</span><span class="dot">·</span>
+    <span>New arrivals every Friday</span><span class="dot">·</span>
+    <span>Sustainable fabrics</span><span class="dot">·</span>
+    <span>Made to last</span><span class="dot">·</span>
+    <span>Easy returns</span><span class="dot">·</span>
+    <span>Free shipping over $80</span><span class="dot">·</span>
+    <span>New arrivals every Friday</span><span class="dot">·</span>
+    <span>Sustainable fabrics</span><span class="dot">·</span>
+    <span>Made to last</span><span class="dot">·</span>
+    <span>Easy returns</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <p class="section-label">Featured</p>
+      <h2 class="section-title">New Arrivals</h2>
+    </div>
+    <a href="#" class="btn-outline">View All</a>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Card 1 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <div class="product-img" style="padding:0;">
+          <img src="dress1.jpg" alt="Red V-Neck Dress" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <span class="product-tag">New</span>
+      </div>
+      <p class="product-category">Dresses</p>
+      <p class="product-name">Red V-Neck Pocket Dress</p>
+      <p class="product-price">$58</p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-img-wrap" style="background:#E8E2DA;">
+        <div class="product-img" style="padding:0;">
+          <img src="dress2.jpg" alt="Burgundy Maxi Dress" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <span class="product-tag">Bestseller</span>
+      </div>
+      <p class="product-category">Dresses</p>
+      <p class="product-name">Burgundy Maxi Pocket Dress</p>
+      <p class="product-price">$72</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-img-wrap" style="background:#EDE8E0;">
+        <div class="product-img">
+          <svg width="75" height="110" viewBox="0 0 75 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 20 Q37.5 10 60 20 L65 40 Q50 35 37.5 36 Q25 35 10 40 Z" stroke="#8C7355" stroke-width="1.5" fill="none"/>
+            <rect x="15" y="38" width="45" height="65" rx="2" stroke="#8C7355" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <p class="product-category">Tops</p>
+      <p class="product-name">Silk Blend Blouse</p>
+      <p class="product-price">$72</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about" style="padding:6rem 5rem;">
+  <div class="about-image">
+    <svg width="90" height="130" viewBox="0 0 90 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="10" width="50" height="110" rx="3" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+      <rect x="30" y="20" width="30" height="40" rx="1" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+      <line x1="30" y1="72" x2="60" y2="72" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+      <line x1="30" y1="82" x2="55" y2="82" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+      <line x1="30" y1="92" x2="50" y2="92" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Clothing that<br>speaks quietly.</h2>
+    <p class="about-body">
+      Ako's Clothing was born from a simple belief — that great style doesn't need to shout. We design pieces that feel effortless, last a lifetime, and work for wherever your day takes you.
+    </p>
+    <p class="about-body">
+      Every garment is crafted with care, using sustainably sourced materials and ethical production. We believe in slow fashion, not fast trends.
+    </p>
+    <div class="about-stats">
+      <div>
+        <p class="stat-num">250+</p>
+        <p class="stat-label">Unique styles</p>
+      </div>
+      <div>
+        <p class="stat-num">8K+</p>
+        <p class="stat-label">Happy customers</p>
+      </div>
+      <div>
+        <p class="stat-num">100%</p>
+        <p class="stat-label">Ethical sourcing</p>
+      </div>
+      <div>
+        <p class="stat-num">5yr</p>
+        <p class="stat-label">In business</p>
+      </div>
+    </div>
+    <a href="#" class="btn-primary">Learn More</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">Ako's</span>
+      <p class="footer-tagline">Thoughtful clothing for everyday moments. Minimalist by design, lasting by intention.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Lookbook</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Ako's Clothing. All rights reserved.</p>
+    <p>Privacy Policy · Terms of Service</p>
+  </div>
+</footer>
+
+</body>
+</html>
